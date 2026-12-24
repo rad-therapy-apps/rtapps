@@ -9,7 +9,7 @@
 # Depends on: backup.sh, restore.sh, rclone-remote.sh (this directory).
 # Used by: infra/compose.prod.yaml (`backup` service, `build: ./backup`).
 
-FROM alpine:3.24
+FROM alpine:3.25
 # postgresql18-client (must match the server's major version): pg_dump/pg_restore/pg_isready; age: backup encryption; rclone: S3 transfers;
 # bash: scripts use bash-isms; coreutils: GNU `date -u` flags the scripts rely on.
 RUN apk add --no-cache postgresql18-client age rclone bash coreutils
